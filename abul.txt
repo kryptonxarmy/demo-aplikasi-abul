@@ -1,0 +1,131 @@
+a. web portfolio > client isi form 
+b. redirect pesan template ke wa nya abul :
+1. booking :
+- Graduation :
+Berikut kami sampaikan konfirmasi pemesanan layanan Foto Graduation:
+
+Atas Nama : 
+Nama Instagram:
+Universitas : 
+Tanggal Acara : 
+Waktu : 
+Paket : 
+Down Payment :
+Lokasi :
+No. WA :
+
+Untuk mengamankan jadwal, kami menetapkan pembayaran DP minimal sebesar Rp150.000. Setelah DP kami terima, jadwal akan kami booking secara resmi.
+Pembayaran dapat dilakukan ke salah satu rekening berikut:
+SeaBank
+901308654088
+A.n. Abul Fida Ismail
+BRI
+736301014628530
+A.n. Abul Fida Ismail
+*Bukti Transfer Wajib dikirim*
+
+- Weeding/Engagement/pre wedding :
+𝐅𝐎𝐑𝐌𝐀𝐓 𝐁𝐎𝐎𝐊𝐈𝐍𝐆 
+
+* Nama CPP :
+* Nama CPW :
+* Tanggal Acara:
+* Jam Acara:
+* Paket yang Diambil:
+
+DATA CLIENT
+
+* Username Instagram:
+* Shareloc / Google Maps:
+
+ALL VENDOR
+
+* MUA:
+* Dekorasi:
+* MC:
+* Seserahan:
+* Band / Entertainment:
+
+SPECIAL REQUEST
+* Konsep / Tema Acara:
+* Note / Catatan Tambahan:
+
+KETENTUAN BOOKING
+
+* DP Rp300.000-, sebagai tanda jadi dan pengunci tanggal.
+* Pembatalan acara oleh client menyebabkan DP hangus.
+* Perubahan jadwal wajib dikonfirmasi kepada pihak vendor.
+* Pastikan seluruh informasi booking sudah benar sebelum dikirimkan.
+
+- Others :
+Berikut kami sampaikan konfirmasi pemesanan layanan Dokumentasi Yearbook:
+
+Nama Penanggung Jawab:
+Instansi:
+Konsep Foto:
+Jumlah Personal :
+Nomor WhatsApp:
+Tanggal :
+Waktu  : 
+Lokasi :
+
+Untuk mengamankan jadwal dokumentasi, kami menetapkan pembayaran DP minimal sebesar Rp250.000. Setelah DP kami terima, jadwal akan kami booking secara resmi.
+
+Pembayaran dapat dilakukan melalui salah satu rekening berikut:
+
+SeaBank
+901308654088
+A.n. Abul Fida Ismail
+
+BRI
+736301014628530
+A.n. Abul Fida Ismail
+
+Bukti transfer wajib dikirimkan sebagai konfirmasi pembayaran.
+
+Terima kasih telah mempercayakan dokumentasi yearbook kepada kami.
+
+2. tanya-tanya :
+- Graduation :
+Hallo amora,
+Harap perkenalkan diri jika tanya pricelist ya🤩
+
+Nama : 
+Dari kampus : 
+pre/post/gradu : 
+Tanggal : 
+No. WA :
+
+Terima kasihhh
+
+- engagement/pre wedding/wedding: 
+Hallo amora
+Harap perkenalkan diri jika tanya pricelist ya🤩
+
+Nama : 
+Domisili : 
+Acara : 
+Tanggal :
+No. WA :
+
+Terima kasihhh
+
+- others :
+Hallo amora
+Harap perkenalkan diri jika tanya pricelist ya🤩
+
+Nama : 
+Domisili : 
+Acara : 
+Tanggal :
+No. WA :
+
+Terima kasihhh
+
+c. pricelist dari web iFrame (abul pake canva)
+d. setelah klik booking redirect rincian point B1 + auto generate doc invoice + bukti transfer
+e. dashboard fg side (graduation, engangement, pre wedding, wedding, others, tanya-tanya) dan calendar view, cash in-out, pendapatan, chart
+f. fitur edit pesanan (sisi fg)
+g. link drive, dan existing sekarang
+h. fitur dashboard tab untuk client yang tanya-tanya. alurnya : user yang tanya submit dan kirim pesan template ke wa abul > abul unlock pricelist page untuk client ini di tab dashboard tanya-tanya > abul klik button kirim pesan ke WhatsApp client + template chat +  link page pricelist dari iFrame canva embedded 
+i. generate album dengan kolase untuk pre-wedding/wedding/engagement

@@ -1,0 +1,28 @@
+import type { BookingFormValues } from "../types/booking";
+
+export const initialBookingValues: BookingFormValues = {
+  service: "graduation",
+  name: "",
+  instagram: "",
+  university: "",
+  eventDate: "",
+  eventTime: "",
+  packageName: "",
+  downPayment: "",
+  location: "",
+  phone: "",
+  cppName: "",
+  cpwName: "",
+  shareloc: "",
+  mua: "",
+  decoration: "",
+  mc: "",
+  seserahan: "",
+  entertainment: "",
+  theme: "",
+  note: "",
+  responsiblePerson: "",
+  institution: "",
+  concept: "",
+  personCount: "",
+};
