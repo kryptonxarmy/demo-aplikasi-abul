@@ -7,20 +7,83 @@ datasource db {
   provider = "postgresql"
 }
 
+enum BookingStatus {
+  PENDING
+  WAITING_DP
+  CONFIRMED
+  IN_PROGRESS
+  COMPLETED
+  CANCELLED
+}
+
+enum TransactionType {
+  DP
+  REMAINING_PAYMENT
+  REFUND
+  OTHER
+}
+
+enum PaymentStatus {
+  PENDING
+  VERIFIED
+  REJECTED
+}
+
+enum JobStatus {
+  SCHEDULED
+  SHOOTING
+  PHOTO_UPLOADED
+  EDITING
+  DELIVERED
+  COMPLETED
+  CANCELLED
+}
+
+enum GalleryType {
+  ORIGINAL
+  FINAL
+}
+
+enum GalleryStatus {
+  DRAFT
+  PUBLISHED
+  ARCHIVED
+}
+
+enum PhotoSelectionStatus {
+  DRAFT
+  SUBMITTED
+  IN_REVIEW
+  COMPLETED
+}
+
 model Booking {
-  id          String   @id @default(cuid())
-  serviceType String
+  id           String   @id @default(cuid())
+  serviceType  String
   customerName String
-  phone       String
-  eventDate   DateTime
-  details     Json
-  proofBytes  Bytes?
-  proofName   String?
-  proofType   String?
-  proofSize   Int?
-  status      String   @default("pending")
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
+  phone        String
+  eventDate    DateTime
+  details      Json
+
+  totalPrice Decimal? @db.Decimal(12, 2)
+  dpAmount   Decimal? @db.Decimal(12, 2)
+
+  proofBytes Bytes?
+  proofName  String?
+  proofType  String?
+  proofSize  Int?
+
+  status BookingStatus @default(PENDING)
+
+  job          Job?
+  transactions Transaction[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([eventDate])
+  @@index([status])
+  @@index([phone])
 }
 
 model Inquiry {
@@ -30,27 +93,152 @@ model Inquiry {
   serviceType String
   eventDate   DateTime
   details     Json
-  status      String   @default("new")
-  unlockedAt  DateTime?
-  unlockToken String?   @unique
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
+
+  status          String    @default("new")
+  unlockedAt      DateTime?
+  unlockToken     String?   @unique
+  unlockExpiresAt DateTime?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([phone])
+  @@index([status])
 }
 
 model Transaction {
-  id          String   @id @default(cuid())
-  type        String
-  amount      Decimal
-  description String?
-  occurredAt  DateTime @default(now())
-  createdAt   DateTime @default(now())
+  id        String  @id @default(cuid())
+  bookingId String?
+
+  type   TransactionType
+  amount Decimal         @db.Decimal(12, 2)
+  status PaymentStatus   @default(PENDING)
+
+  description   String?
+  paymentMethod String?
+  referenceCode String?
+
+  occurredAt DateTime  @default(now())
+  verifiedAt DateTime?
+
+  booking Booking? @relation(fields: [bookingId], references: [id], onDelete: SetNull)
+
+  createdAt DateTime @default(now())
+
+  @@index([bookingId])
+  @@index([status])
+  @@index([occurredAt])
+}
+
+model Job {
+  id        String @id @default(cuid())
+  bookingId String @unique
+
+  scheduledAt DateTime
+  endAt       DateTime?
+  location    String?
+  notes       String?
+
+  status JobStatus @default(SCHEDULED)
+
+  booking Booking @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+
+  galleries Gallery[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([scheduledAt])
+  @@index([status])
+}
+
+model Gallery {
+  id    String @id @default(cuid())
+  jobId String
+
+  type   GalleryType
+  status GalleryStatus @default(DRAFT)
+
+  folderId  String?
+  folderUrl String?
+
+  accessToken String? @unique
+
+  photos    GalleryPhoto[]
+  selection PhotoSelection?
+
+  job Job @relation(fields: [jobId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([jobId, type])
+  @@index([status])
+}
+
+model GalleryPhoto {
+  id        String @id @default(cuid())
+  galleryId String
+
+  driveFileId String
+  name        String
+
+  thumbnailUrl String
+  fullUrl      String
+  driveViewUrl String
+
+  mimeType String?
+  fileSize BigInt?
+  position Int     @default(0)
+
+  gallery Gallery @relation(fields: [galleryId], references: [id], onDelete: Cascade)
+
+  selections SelectedPhoto[]
+
+  createdAt DateTime @default(now())
+
+  @@unique([galleryId, driveFileId])
+  @@index([galleryId])
+}
+
+model PhotoSelection {
+  id        String @id @default(cuid())
+  galleryId String @unique
+
+  status      PhotoSelectionStatus @default(DRAFT)
+  note        String?
+  submittedAt DateTime?
+
+  gallery Gallery @relation(fields: [galleryId], references: [id], onDelete: Cascade)
+
+  selectedPhotos SelectedPhoto[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model SelectedPhoto {
+  id String @id @default(cuid())
+
+  selectionId String
+  photoId     String
+
+  selection PhotoSelection @relation(fields: [selectionId], references: [id], onDelete: Cascade)
+
+  photo GalleryPhoto @relation(fields: [photoId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now())
+
+  @@unique([selectionId, photoId])
+  @@index([photoId])
 }
 
 model Album {
-  id        String   @id @default(cuid())
-  title     String
-  type      String
-  driveUrl  String?
+  id       String  @id @default(cuid())
+  title    String
+  type     String
+  driveUrl String?
+
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 }
