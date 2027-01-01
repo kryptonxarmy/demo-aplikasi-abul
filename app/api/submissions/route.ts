@@ -1,4 +1,8 @@
 import { prisma } from "@/src/lib/prisma";
+import {
+  BookingStatus,
+  TransactionType,
+} from "@/src/generated/prisma/enums";
 import type { BookingFormValues } from "@/src/features/booking/types/booking";
 import type { InquiryFormValues } from "@/src/features/inquiries/types/inquiry";
 
@@ -85,6 +89,14 @@ function toUtcDate(date: string): Date | null {
 function getBookingError(values: BookingFormValues): string | null {
   const eventDate = toUtcDate(values.eventDate);
   if (!eventDate) return "Tanggal acara tidak valid.";
+
+  if (
+    !/^\d{1,10}(?:\.\d{1,2})?$/.test(values.downPayment) ||
+    !Number.isFinite(Number(values.downPayment)) ||
+    Number(values.downPayment) <= 0
+  ) {
+    return "Down payment harus berupa nominal positif yang valid.";
+  }
 
   if (values.service === "graduation") {
     if (
@@ -219,11 +231,19 @@ async function createBookingFromFormData(
         phone: values.phone,
         eventDate,
         details: values,
+        dpAmount: values.downPayment,
         proofBytes,
         proofName: proof.name,
         proofType: proof.type,
         proofSize: proof.size,
-        status: "pending",
+        status: BookingStatus.PENDING,
+        transactions: {
+          create: {
+            type: TransactionType.DP,
+            amount: values.downPayment,
+            description: "Bukti pembayaran DP dari pengajuan booking",
+          },
+        },
       },
     });
 

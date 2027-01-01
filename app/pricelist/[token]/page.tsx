@@ -16,10 +16,16 @@ export default async function PricelistPage({ params }: PricelistPageProps) {
       name: true,
       serviceType: true,
       unlockedAt: true,
+      unlockExpiresAt: true,
     },
   });
 
-  if (!inquiry?.unlockedAt) redirect("/pricelist");
+  if (
+    !inquiry?.unlockedAt ||
+    (inquiry.unlockExpiresAt && inquiry.unlockExpiresAt <= new Date())
+  ) {
+    redirect("/pricelist");
+  }
 
   const isGraduation = inquiry.serviceType === "graduation";
   const canvaUrl = isGraduation

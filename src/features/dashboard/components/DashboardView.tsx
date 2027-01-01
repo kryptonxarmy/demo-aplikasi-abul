@@ -85,7 +85,9 @@ function RevenueChart({
         .filter((transaction) => {
           const transactionDate = new Date(transaction.occurredAt);
           return (
-            transaction.type === "in" &&
+            transaction.status === "VERIFIED" &&
+            (transaction.type === "DP" ||
+              transaction.type === "REMAINING_PAYMENT") &&
             `${transactionDate.getFullYear()}-${transactionDate.getMonth()}` ===
               key
           );
@@ -184,12 +186,19 @@ function TransactionList({
 }: {
   transactions: TransactionDashboardRecord[];
 }) {
+  const typeLabels = {
+    DP: "DP",
+    REMAINING_PAYMENT: "PELUNASAN",
+    REFUND: "REFUND",
+    OTHER: "LAINNYA",
+  } as const;
+
   return (
     <section className="admin-panel admin-transaction-list">
       <div className="admin-panel-heading">
         <div>
-          <span>Recent activity</span>
-          <h2>Cash in & cash out</h2>
+          <span>Payment activity</span>
+          <h2>Transaksi terbaru</h2>
         </div>
       </div>
       {transactions.length === 0 ? (
@@ -198,7 +207,9 @@ function TransactionList({
         <div className="admin-transaction-items">
           {transactions.slice(0, 8).map((transaction) => (
             <div key={transaction.id}>
-              <span className={transaction.type}>{transaction.type === "in" ? "IN" : "OUT"}</span>
+              <span className={transaction.type === "REFUND" ? "out" : "in"}>
+                {typeLabels[transaction.type]}
+              </span>
               <div>
                 <strong>{transaction.description || "Transaksi"}</strong>
                 <small>
@@ -207,6 +218,8 @@ function TransactionList({
                     month: "short",
                     year: "numeric",
                   }).format(new Date(transaction.occurredAt))}
+                  {" · "}
+                  {transaction.status}
                 </small>
               </div>
               <strong>{formatCurrency(Number(transaction.amount))}</strong>
@@ -222,13 +235,21 @@ export function DashboardView({ data }: { data: DashboardData }) {
   const [activeTab, setActiveTab] = useState<DashboardTab>("main");
   const bookingRevenue = getBookingRevenue(data.bookings);
   const cashIn = data.transactions
-    .filter((transaction) => transaction.type === "in")
+    .filter(
+      (transaction) =>
+        transaction.status === "VERIFIED" &&
+        (transaction.type === "DP" ||
+          transaction.type === "REMAINING_PAYMENT")
+    )
     .reduce((total, transaction) => total + Number(transaction.amount), 0);
   const cashOut = data.transactions
-    .filter((transaction) => transaction.type === "out")
+    .filter(
+      (transaction) =>
+        transaction.status === "VERIFIED" && transaction.type === "REFUND"
+    )
     .reduce((total, transaction) => total + Number(transaction.amount), 0);
   const pendingBookings = data.bookings.filter(
-    (booking) => booking.status === "pending"
+    (booking) => booking.status === "PENDING"
   ).length;
 
   const filteredBookings =
@@ -300,7 +321,13 @@ export function DashboardView({ data }: { data: DashboardData }) {
                 <CalendarView bookings={data.bookings} />
               </div>
 
-              <TransactionForm />
+              <TransactionForm
+                bookings={data.bookings.map((booking) => ({
+                  id: booking.id,
+                  customerName: booking.customerName,
+                  serviceType: booking.serviceType,
+                }))}
+              />
               <TransactionList transactions={data.transactions} />
             </>
           ) : activeTab === "inquiries" ? (

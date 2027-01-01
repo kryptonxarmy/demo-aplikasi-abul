@@ -39,6 +39,7 @@ export async function DashboardPage() {
       select: {
         id: true,
         type: true,
+        status: true,
         amount: true,
         description: true,
         occurredAt: true,
@@ -64,7 +65,8 @@ export async function DashboardPage() {
     })),
     transactions: transactions.map((transaction) => ({
       id: transaction.id,
-      type: transaction.type === "out" ? "out" : "in",
+      type: transaction.type,
+      status: transaction.status,
       amount: transaction.amount.toString(),
       description: transaction.description,
       occurredAt: transaction.occurredAt.toISOString(),

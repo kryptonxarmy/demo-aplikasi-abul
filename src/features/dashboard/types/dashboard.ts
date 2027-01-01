@@ -32,7 +32,8 @@ export interface InquiryDashboardRecord {
 
 export interface TransactionDashboardRecord {
   id: string;
-  type: "in" | "out";
+  type: "DP" | "REMAINING_PAYMENT" | "REFUND" | "OTHER";
+  status: "PENDING" | "VERIFIED" | "REJECTED";
   amount: string;
   description: string | null;
   occurredAt: string;
